@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>狐之小徑</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--washi:#F5F0E7;--shu:#A94743;--sumi:#393632}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--washi);color:var(--sumi);font-family:"Shippori Mincho","Noto Serif TC",serif}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+/* 底部和紙暈染，讓圖片融入頁面 */
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,rgba(245,240,231,.55) 55%,var(--washi))}
+nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:flex-end;gap:2rem;padding:calc(1.5rem + env(safe-area-inset-top)) 3rem 3rem;background:linear-gradient(rgba(30,25,55,.6),transparent)}
+nav a{color:var(--washi);text-decoration:none;letter-spacing:.2em;padding-bottom:4px;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--washi)}
+/* 直書短冊標題 */
+.title{position:absolute;z-index:2;left:clamp(2rem,19vw,22rem);top:24%;writing-mode:vertical-rl;background:rgba(245,240,231,.93);padding:2.2rem 1.1rem;border-top:6px solid var(--shu);display:flex;gap:.9rem;box-shadow:0 12px 40px rgba(20,15,45,.3)}
+h1{font-size:clamp(1.9rem,3.4vw,3rem);letter-spacing:.3em;line-height:1.3;font-weight:700}
+.title p{font-size:.95rem;letter-spacing:.3em;color:var(--shu)}
+.fox{position:absolute;z-index:2;right:2vw;bottom:calc(2vh + env(safe-area-inset-bottom));width:clamp(120px,12vw,210px);height:auto;filter:drop-shadow(0 10px 22px rgba(70,35,70,.35))}
+/* 手機版：上方是鳥居，下方留白放狐狸與標題 */
+@media (max-width:700px),(orientation:portrait){
+ .scene{height:72%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+ .hero::after{display:none}
+ nav{justify-content:center;gap:1.6rem;padding-left:1rem;padding-right:1rem;font-size:.9rem}
+ .title{writing-mode:horizontal-tb;left:auto;top:auto;left:6vw;bottom:9%;flex-direction:column;background:none;box-shadow:none;border:0;padding:0;gap:.6rem;text-align:left}
+ h1{font-size:clamp(1.6rem,8vw,3rem);letter-spacing:.15em}
+ .title p{font-size:.8rem;letter-spacing:.15em}
+ .fox{right:3vw;width:min(28vw,130px)}
+}
+html{scroll-behavior:smooth}
+section{max-width:760px;margin:0 auto;padding:7rem 1.5rem;scroll-margin-top:1rem}
+h2{font-size:1.8rem;letter-spacing:.3em;margin-bottom:2.5rem;padding-left:1rem;border-left:5px solid var(--shu)}
+section p{line-height:2.2}
+section.about{max-width:980px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem;align-items:center}
+.ph{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;color:var(--shu);border:1px solid var(--shu);outline:1px solid rgba(169,71,67,.35);outline-offset:8px;background:#fbf8f2;line-height:2}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.timeline{list-style:none;border-left:1px solid var(--shu);margin-left:.4rem}
+.timeline li{position:relative;padding:0 0 2.4rem 2rem}
+.timeline li::before{content:"";position:absolute;left:-6px;top:.55rem;width:11px;height:11px;border-radius:50%;background:var(--shu)}
+.timeline time{display:block;color:var(--shu);letter-spacing:.15em;font-size:.9rem}
+.timeline h3{letter-spacing:.12em;margin:.2rem 0}
+@media (max-width:700px){section.about{grid-template-columns:1fr;gap:2.5rem}.photo{max-width:260px;margin:0 auto}}
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem}
+.work{border-top:3px solid var(--shu);padding-top:1rem}
+.work h3{letter-spacing:.15em;margin-bottom:.5rem}
+footer{text-align:center;padding:4rem 1.5rem calc(4rem + env(safe-area-inset-bottom));background:var(--sumi);color:var(--washi);letter-spacing:.2em;line-height:2.4}
+/* 左側自介欄：只在寬螢幕出現 */
+.side{display:none}
+@media (min-width:1000px) and (orientation:landscape){
+ .side{display:block;position:fixed;z-index:5;left:2rem;top:50%;width:180px;padding:1.6rem 1.2rem;background:#fbf8f2;border-top:5px solid var(--shu);box-shadow:0 10px 30px rgba(57,54,50,.1);text-align:center;line-height:1.9;font-size:.9rem;opacity:0;visibility:hidden;transform:translateY(calc(-50% + 16px));transition:opacity 1.2s,transform 1.2s,visibility 1.2s}
+ .side.show{opacity:1;visibility:visible;transform:translateY(-50%)}
+ .side img{width:96px;height:auto}
+ .side a{display:block;color:var(--shu);text-decoration:none}
+ .after{padding:0 230px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side{transition:none!important}}
+.fox{position:fixed;z-index:6;pointer-events:none}
+/* 雲霧：左右兩半，各自往外散開 */
+.mist{position:absolute;inset:0;z-index:1;pointer-events:none}
+.mist div{position:absolute;top:0;bottom:0;width:50%}
+.mist .l{left:0}.mist .r{right:0}
+.mist i{position:absolute;inset:0 -8%;animation:drift 16s ease-in-out infinite alternate}
+.mist .l i{background:radial-gradient(ellipse 70% 22% at 55% 72%,rgba(245,240,231,.95),transparent),radial-gradient(ellipse 60% 20% at 100% 60%,rgba(245,240,231,.85),transparent),radial-gradient(ellipse 55% 20% at 30% 40%,rgba(235,225,240,.6),transparent),radial-gradient(ellipse 80% 16% at 60% 95%,rgba(245,240,231,.95),transparent)}
+.mist .r i{background:radial-gradient(ellipse 70% 22% at 45% 78%,rgba(245,240,231,.95),transparent),radial-gradient(ellipse 60% 20% at 0% 55%,rgba(245,240,231,.85),transparent),radial-gradient(ellipse 55% 20% at 70% 38%,rgba(235,225,240,.6),transparent),radial-gradient(ellipse 80% 16% at 40% 95%,rgba(245,240,231,.95),transparent);animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+@media (prefers-reduced-motion:reduce){.mist i{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <img class="scene" src="images/cover.webp" alt="夜櫻下通往神社的鳥居參道">
+ <div class="mist" aria-hidden="true"><div class="l"><i></i></div><div class="r"><i></i></div></div>
+ <nav><a href="#about">自我介紹</a><a href="#experience">經歷</a><a href="#works">作品集</a><a href="#end">結尾</a></nav>
+ <div class="title"><h1>狐之小徑</h1><p>月下的手記</p></div>
+ <img class="fox" src="images/fox.webp" alt="繫著鈴鐺的白色九尾狐">
+</header>
+<section id="about" class="about">
+ <figure class="photo"><div class="ph">放你的圖片<br><small>替換成 &lt;img src="images/me.jpg"&gt;</small></div></figure>
+ <div class="bio">
+  <h2>自我介紹</h2>
+  <p>你好，我是（你的名字）。這裡可以寫你是誰、喜歡什麼、正在學什麼，以及為什麼開始經營這個部落格。</p>
+ </div>
+</section>
+<aside class="side" aria-label="自介欄">
+ <img src="images/fox.webp" alt="">
+ <h3>（你的名字）</h3>
+ <p>一句話介紹自己</p>
+ <a href="#about">自我介紹</a><a href="#experience">經歷</a><a href="#works">作品集</a>
+</aside>
+<main class="after">
+ <section id="experience">
+  <h2>經歷</h2>
+  <ol class="timeline">
+   <li><time>2025 – 現在</time><h3>職稱或身分</h3><p>在哪裡、做了什麼。</p></li>
+   <li><time>2023 – 2025</time><h3>職稱或身分</h3><p>在哪裡、做了什麼。</p></li>
+   <li><time>2022 – 2023</time><h3>職稱或身分</h3><p>在哪裡、做了什麼。</p></li>
+  </ol>
+ </section>
+ <section id="works">
+  <h2>作品集</h2>
+  <div class="works">
+   <article class="work"><h3>作品一</h3><p>簡短說明這個作品。</p></article>
+   <article class="work"><h3>作品二</h3><p>簡短說明這個作品。</p></article>
+   <article class="work"><h3>作品三</h3><p>簡短說明這個作品。</p></article>
+  </div>
+ </section>
+</main>
+<footer id="end">
+ <p>謝謝你走到參道的盡頭。<br>© 2026 狐之小徑</p>
+</footer>
+<script>
+const side=document.querySelector('.side'),about=document.getElementById('about'),end=document.getElementById('end');
+function update(){
+  // 自介滑過後浮現，到結尾時淡出
+  side.classList.toggle('show',about.getBoundingClientRect().bottom<innerHeight*0.3 && end.getBoundingClientRect().top>innerHeight*0.8);
+}
+addEventListener('scroll',update,{passive:true});
+addEventListener('resize',update);
+update();
+const mist=document.querySelector('.mist'),L=mist.querySelector('.l'),R=mist.querySelector('.r');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function clear(){
+  const p=Math.min(scrollY/(innerHeight*0.6),1);   // 0 = 頂端，1 = 霧散盡
+  mist.style.opacity=1-p;
+  const x=calm.matches?0:p*100;                    // 各自往外移動自身寬度
+  L.style.translate=-x+'% 0';
+  R.style.translate=x+'% 0';
+}
+addEventListener('scroll',clear,{passive:true});
+addEventListener('resize',clear);
+clear();
+</script>
+</body>
+</html>
