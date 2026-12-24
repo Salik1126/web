@@ -29,13 +29,10 @@ update();
 var cv=document.querySelector('.mist');
 if(!cv)return;
 var ctx=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var track=document.querySelector('.hero-track'),hero=track.querySelector('.hero');
-var END=0.9;   // 捲到第一屏行程的 90% 時霧完全散開
-// 霧的散開進度只由捲動位置決定，往回捲就重新聚攏
-function progress(){
-  var d=track.offsetHeight-hero.offsetHeight;
-  return Math.min(Math.max(-track.getBoundingClientRect().top/(d*END),0),1);
-}
+var hero=document.querySelector('.hero');
+var END=0.55;  // 捲過首屏高度的 55% 時霧完全散開
+// 只讀取捲動位置，不攔截任何捲動；往回捲霧就重新聚攏
+function progress(){return Math.min(Math.max(scrollY/(hero.offsetHeight*END),0),1)}
 var seed=7;
 function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
 // 可無縫重複的分形雜訊，再做扭曲，讓邊界不規則
