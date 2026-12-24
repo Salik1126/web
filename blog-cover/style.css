@@ -4,9 +4,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:"Shippori Mincho","Noto Serif TC",serif;transition:background .4s,color .4s}
 a{color:inherit}
-/* extra scroll distance that drives the fog */
-.hero-track{height:220vh;height:220svh;min-height:1230px}
-.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--bg)}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--bg)}
 .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 55%,transparent) 55%,var(--bg))}
 /* theme scenes */
@@ -55,9 +53,11 @@ section.about{max-width:960px;display:grid;grid-template-columns:clamp(140px,16v
 .timeline p,.idea p{color:var(--muted);line-height:2}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.6rem}
 #works .grid{grid-template-columns:1fr;gap:2.8rem}
-a.work{display:grid;text-decoration:none;border-top:3px solid var(--shu);padding-top:1rem}
-.date{justify-self:end;margin-top:.8rem;color:var(--muted);font-size:.85rem;letter-spacing:.15em}
+a.work{display:grid;grid-template-columns:1fr auto;column-gap:1rem;align-items:baseline;text-decoration:none;border-top:3px solid var(--shu);padding-top:1rem}
+.date{grid-column:2;grid-row:1;justify-self:end;color:var(--muted);font-size:.85rem;letter-spacing:.15em}
 .work p{color:var(--text)}
+.work h3{grid-column:1;grid-row:1}
+.work p,.work .more{grid-column:1/-1}
 .work .more{justify-self:end;margin-top:.3rem}
 a.work:hover h3,a.work:focus-visible h3,a.work:hover .more{color:var(--shu)}
 a.work:hover .more{text-decoration:underline;text-underline-offset:4px}
@@ -95,7 +95,8 @@ footer{text-align:center;padding:4rem 1.5rem calc(4rem + env(safe-area-inset-bot
 }
 @media (max-width:700px){
  section.about{grid-template-columns:1fr;grid-template-areas:"title" "photo" "text" "links"}
- .about .photo{width:200px;margin:0 0 2rem}
+ .about .photo{width:200px;justify-self:center;margin:0 0 2rem}
+  section.about{padding-top:3rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side,.theme .knob{transition:none!important}}
 /* sidebar scrollbar: thin and faint */
@@ -103,3 +104,9 @@ footer{text-align:center;padding:4rem 1.5rem calc(4rem + env(safe-area-inset-bot
 .side::-webkit-scrollbar-track{background:transparent}
 .side::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 30%,transparent);border-radius:4px}
 @supports not selector(::-webkit-scrollbar){.side{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 30%,transparent) transparent}}
+/* page scrollbar (far right): thin and faint */
+[data-theme=dark]{color-scheme:dark}
+html::-webkit-scrollbar{width:5px}
+html::-webkit-scrollbar-track{background:var(--bg)}
+html::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 30%,transparent);border-radius:5px}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 30%,transparent) var(--bg)}}
