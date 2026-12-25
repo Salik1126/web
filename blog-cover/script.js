@@ -1,7 +1,10 @@
 (function(){
 var root=document.documentElement;
 var sw=document.querySelector('.theme');
-function setTheme(t){root.dataset.theme=t;if(sw)sw.setAttribute('aria-checked',String(t==='dark'));try{localStorage.setItem('theme',t)}catch(e){}}
+var dusk=document.querySelector('.dusk');
+function setTheme(t){root.dataset.theme=t;
+  if(dusk){dusk.classList.remove('run');void dusk.offsetWidth;dusk.classList.add('run')}
+  if(sw)sw.setAttribute('aria-checked',String(t==='dark'));try{localStorage.setItem('theme',t)}catch(e){}}
 if(sw){
   sw.setAttribute('aria-checked',String(root.dataset.theme==='dark'));
   sw.addEventListener('click',function(){setTheme(root.dataset.theme==='dark'?'light':'dark')});
@@ -70,8 +73,12 @@ function size(){
     clear[y*w+x]=d*.62+n*.38;
   }
 }
+function mistColor(){
+  var s=getComputedStyle(document.documentElement);
+  return s.getPropertyValue('--mr')+','+s.getPropertyValue('--mg')+','+s.getPropertyValue('--mb');
+}
 function draw(t,p){
-  var c=getComputedStyle(document.documentElement).getPropertyValue('--mist').split(',');
+  var c=mistColor().split(',');
   var px=img.data,x,y,i=0;
   for(y=0;y<h;y++)for(x=0;x<w;x++,i++){
     // 紋理往左右兩側推開；tanh 讓中央連續過渡，不會有接縫
@@ -86,19 +93,62 @@ function draw(t,p){
   }
   ctx.putImageData(img,0,0);
 }
-var t=0,p=progress(),last=0,drawn=-1;
+var t=0,p=progress(),last=0,drawn=-1,color='';
 function frame(now){
   requestAnimationFrame(frame);
   p=progress();
   cv.style.visibility=p>=1?'hidden':'visible';
   if(p>=1){last=0;return}
   // 捲動時立刻重畫；靜止時約 30fps 做細微飄動
-  if(p===drawn&&(calm||now-last<32))return;
+  var now_color=mistColor();
+  if(p===drawn&&now_color===color&&(calm||now-last<32))return;
+  color=now_color;
   if(last&&!calm)t+=Math.min((now-last)/1000,.1);
   last=now;drawn=p;draw(t,p);
 }
 size();draw(0,p);
 addEventListener('resize',function(){size();draw(t,p)});
-new MutationObserver(function(){drawn=-1}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 requestAnimationFrame(frame);
+})();
+
+/* ---------- 背景音樂 ---------- */
+(function(){
+var audio=document.getElementById('bgm'),btn=document.querySelector('.music');
+if(!audio||!btn)return;
+// 用 sessionStorage：同一個分頁換頁會記得，下次重新造訪仍從靜音開始
+function get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+var ready=false;  // 跳到上次位置之前不存檔，以免進度被 0 蓋掉
+audio.addEventListener('loadedmetadata',function(){
+  var t=+get('music-time')||0;
+  if(t<audio.duration)audio.currentTime=t;
+  ready=true;
+},{once:true});
+function save(){if(ready)set('music-time',audio.currentTime)}
+function show(){
+  var on=!audio.paused,label=on?'關閉音樂':'播放音樂';
+  btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',label);btn.title=label;
+}
+function play(){var r=audio.play();if(r)r.catch(show)}
+audio.addEventListener('play',show);
+audio.addEventListener('pause',show);
+audio.addEventListener('timeupdate',save);
+addEventListener('pagehide',save);
+btn.addEventListener('click',function(){
+  if(audio.paused){set('music-on','1');play()}
+  else{set('music-on','0');save();audio.pause()}
+});
+// 換頁後若瀏覽器擋下自動播放，在下一次點擊或按鍵時接著播
+function resume(e){
+  if(get('music-on')==='1'&&audio.paused&&!btn.contains(e.target))play();
+}
+document.addEventListener('click',resume);
+document.addEventListener('keydown',resume);
+if(get('music-on')==='1')play();
+// 按「上一頁」回來時，對齊最新的播放進度
+addEventListener('pageshow',function(e){
+  if(!e.persisted)return;
+  if(ready)audio.currentTime=+get('music-time')||0;
+  if(get('music-on')==='1')play();else audio.pause();
+});
 })();
