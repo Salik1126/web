@@ -1,15 +1,35 @@
-:root{--bg:#F7F3EB;--block:#EDE6DA;--text:#302C29;--muted:#77716B;--shu:#A83232;--line:#D9D0C3;--mist:250,247,246;--track:#F7F3EB;--icon:#EDE6DA}
-[data-theme=dark]{--bg:#1D2232;--block:#292E42;--text:#E8E4EE;--muted:#B0ADC7;--shu:#D49BAE;--line:#3B4055;--mist:188,190,214;--track:#201F29;--icon:#222B3D}
+/* 註冊成有型別的變數，顏色和霧色才能漸變 */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#F7F3EB}
+@property --block{syntax:"<color>";inherits:true;initial-value:#EDE6DA}
+@property --text{syntax:"<color>";inherits:true;initial-value:#302C29}
+@property --muted{syntax:"<color>";inherits:true;initial-value:#77716B}
+@property --shu{syntax:"<color>";inherits:true;initial-value:#A83232}
+@property --line{syntax:"<color>";inherits:true;initial-value:#D9D0C3}
+@property --track{syntax:"<color>";inherits:true;initial-value:#F7F3EB}
+@property --icon{syntax:"<color>";inherits:true;initial-value:#EDE6DA}
+@property --mr{syntax:"<number>";inherits:true;initial-value:250}
+@property --mg{syntax:"<number>";inherits:true;initial-value:247}
+@property --mb{syntax:"<number>";inherits:true;initial-value:246}
+:root{--dusk:3s;--bg:#F7F3EB;--block:#EDE6DA;--text:#302C29;--muted:#77716B;--shu:#A83232;--line:#D9D0C3;--mr:250;--mg:247;--mb:246;--track:#F7F3EB;--icon:#EDE6DA}
+[data-theme=dark]{--bg:#1D2232;--block:#292E42;--text:#E8E4EE;--muted:#B0ADC7;--shu:#D49BAE;--line:#3B4055;--mr:188;--mg:190;--mb:214;--track:#201F29;--icon:#222B3D}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:"Shippori Mincho","Noto Serif TC",serif;transition:background .4s,color .4s}
+body{background:var(--bg);color:var(--text);font-family:"Shippori Mincho","Noto Serif TC",serif}
+/* 整體色彩慢慢入夜；文字在中段較快換色，避免長時間看不清楚 */
+:root{transition:--bg var(--dusk),--block var(--dusk),--line var(--dusk),--track var(--dusk),--icon var(--dusk),--mr var(--dusk),--mg var(--dusk),--mb var(--dusk),--shu var(--dusk),--text .6s calc(var(--dusk)*.4),--muted .6s calc(var(--dusk)*.4)}
 a{color:inherit}
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--bg)}
 .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 55%,transparent) 55%,var(--bg))}
 /* theme scenes */
-.scene.night,[data-theme=dark] .scene.day{display:none}
-[data-theme=dark] .scene.night{display:block}
+/* 夜景疊在日景上淡入淡出 */
+.scene.night{opacity:0;transition:opacity var(--dusk) ease-in-out}
+[data-theme=dark] .scene.night{opacity:1}
+[data-theme=dark] .scene.day{opacity:0;transition:opacity 0s var(--dusk)}
+/* 黃昏／黎明的暖光，只在切換途中出現 */
+.dusk{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;mix-blend-mode:multiply;background:linear-gradient(#5b3a8c,#e0567a 45%,#ff9a3c 70%,#ffc56b)}
+.dusk.run{animation:dusk var(--dusk) ease-in-out}
+@keyframes dusk{45%{opacity:.55}}
 /* fog: drawn by script.js on a small canvas, scaled up softly */
 .mist{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 /* top bar */
@@ -73,7 +93,7 @@ footer{text-align:center;padding:4rem 1.5rem calc(4rem + env(safe-area-inset-bot
 /* sidebar: wide screens only */
 .side{display:none}
 @media (min-width:1000px) and (orientation:landscape){
- .side{display:block;position:fixed;z-index:5;left:2rem;top:50%;width:clamp(200px,20vw,320px);max-height:calc(100vh - 3rem);overflow:auto;background:var(--block);border-top:5px solid var(--shu);box-shadow:0 10px 30px rgba(0,0,0,.12);opacity:0;visibility:hidden;transform:translateY(calc(-50% + 16px));transition:opacity 1.2s,transform 1.2s,visibility 1.2s}
+ .side{display:block;position:fixed;z-index:5;left:2rem;top:50%;width:clamp(200px,20vw,320px);max-height:calc(100vh - 10rem);overflow:auto;background:var(--block);border-top:5px solid var(--shu);box-shadow:0 10px 30px rgba(0,0,0,.12);opacity:0;visibility:hidden;transform:translateY(calc(-50% + 16px));transition:opacity 1.2s,transform 1.2s,visibility 1.2s}
  .side.show{opacity:1;visibility:visible;transform:translateY(-50%)}
  .side-photo{width:min(100%,33.6vh);margin:0 auto}
  .side-photo .ph,.side-photo img{width:100%;outline:0;border:0;aspect-ratio:4/5;object-fit:cover}
@@ -110,3 +130,10 @@ html::-webkit-scrollbar{width:5px}
 html::-webkit-scrollbar-track{background:var(--bg)}
 html::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 30%,transparent);border-radius:5px}
 @supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 30%,transparent) var(--bg)}}
+/* 音樂開關：左下角 */
+.music{position:fixed;z-index:7;left:1.2rem;bottom:calc(1.2rem + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--block);color:var(--shu);border:1px solid var(--shu);box-shadow:0 6px 18px rgba(20,15,45,.25)}
+.music svg{width:22px;height:22px}
+.music[aria-pressed=true]{background:var(--shu);color:var(--bg)}
+.music[aria-pressed=true] .off{display:none}
+/* 音樂授權標示 */
+.credits{margin-top:2.5rem;font-size:.75rem;letter-spacing:.05em;line-height:2;overflow-wrap:anywhere}
