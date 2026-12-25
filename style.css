@@ -137,3 +137,7 @@ html::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 30%,tran
 .music[aria-pressed=true] .off{display:none}
 /* 音樂授權標示 */
 .credits{margin-top:2.5rem;font-size:.75rem;letter-spacing:.05em;line-height:2;overflow-wrap:anywhere}
+.profile-photo {
+    -webkit-user-drag: none;
+    user-select: none;
+}
