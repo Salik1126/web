@@ -171,4 +171,6 @@ ul.features{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap
 .detail-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;margin-top:2rem}
 .detail-foot .back{margin-top:0;justify-self:start}
 .detail-foot > :last-child{justify-self:end}
-@media (max-width:600px){.detail-foot{grid-template-columns:1fr}.detail-foot > *,.detail-foot > :last-child{justify-self:center}}
+@media (max-width:600px){.detail-foot{grid-template-columns:1fr;justify-items: center;}
+      .detail-foot .back,
+      .detail-foot> :last-child{justify-self:center}}
