@@ -77,8 +77,9 @@ a.work{display:grid;grid-template-columns:1fr auto;column-gap:1rem;align-items:b
 .date{grid-column:2;grid-row:1;justify-self:end;color:var(--muted);font-size:.85rem;letter-spacing:.15em}
 .work p{color:var(--text)}
 .work h3{grid-column:1;grid-row:1}
-.work p,.work .more{grid-column:1/-1}
-.work .more{justify-self:end;margin-top:.3rem}
+.work p{grid-column:1/-1}
+.work .chips{grid-column:1;align-self:center}
+.work .more{grid-column:2;justify-self:end;align-self:center;margin-top:.6rem}
 a.work:hover h3,a.work:focus-visible h3,a.work:hover .more{color:var(--shu)}
 a.work:hover .more{text-decoration:underline;text-underline-offset:4px}
 .work h3,.idea h3{letter-spacing:.12em;margin-bottom:.5rem}
@@ -137,7 +138,37 @@ html::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 30%,tran
 .music[aria-pressed=true] .off{display:none}
 /* 音樂授權標示 */
 .credits{margin-top:2.5rem;font-size:.75rem;letter-spacing:.05em;line-height:2;overflow-wrap:anywhere}
+/* 局部換頁的內容容器 */
+#page:focus{outline:none}
+.detail h3{
+  margin-top:2.5rem;
+  margin-bottom:1rem;
+  color:var(--shu);
+  letter-spacing: 0.15rem;
+  font-size:1.25rem;
+}
 .profile_photo {
     -webkit-user-drag: none;
     user-select: none;
 }
+
+/* 關鍵字圓框 */
+ul.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin-top:.6rem}
+.chips li{border:1px solid var(--shu);color:var(--shu);border-radius:6px;padding:0 .8rem;font-size:.8rem;line-height:1.9;letter-spacing:.08em}
+.code{display:inline-block;text-decoration:none;color:var(--shu);border:1px solid var(--shu);border-radius:999px;padding:.3rem 1.1rem;font-size:.85rem;letter-spacing:.1em;transition:background .3s,color .3s}
+.code:hover{background:var(--shu);color:var(--bg)}
+/* 主要功能卡片 */
+ul.features{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;padding:0}
+.features li{background:var(--block);border-radius:16px;padding:1.4rem}
+.features svg{width:32px;height:32px;color:var(--shu)}
+.features h4{font-size:1.1rem;letter-spacing:.08em;margin:.6rem 0 .4rem}
+.features p{color:var(--muted);line-height:1.8}
+@media (max-width:480px){ul.features{grid-template-columns:1fr}}
+
+/* 創作與實驗：了解更多靠右 */
+.idea .more{display:block;width:fit-content;margin-left:auto}
+/* 作品頁底部按鈕列 */
+.detail-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;margin-top:2rem}
+.detail-foot .back{margin-top:0;justify-self:start}
+.detail-foot > :last-child{justify-self:end}
+@media (max-width:600px){.detail-foot{grid-template-columns:1fr}.detail-foot > *,.detail-foot > :last-child{justify-self:center}}
