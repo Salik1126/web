@@ -174,3 +174,28 @@ ul.features{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap
 @media (max-width:600px){.detail-foot{grid-template-columns:1fr;justify-items: center;}
       .detail-foot .back,
       .detail-foot> :last-child{justify-self:center}}
+
+/* 想法一：Discord 機器人頁面（只影響 .bot） */
+.bot .meta{display:flex;align-items:center;gap:1rem;color:var(--muted);margin-top:-1rem}
+.bot .status{border:1px solid var(--shu);color:var(--shu);border-radius:6px;padding:0 .8rem;font-size:.8rem;line-height:1.9;letter-spacing:.08em}
+.bot .slogan{text-align:center;color:var(--shu);font-size:clamp(1.3rem,2vw,1.8rem);font-weight:700;letter-spacing:.08em;line-height:2;padding:1.5rem 0 2.5rem;border-bottom:1px solid var(--line)}
+.bot .sub{color:var(--muted);margin:-.8rem 0 1.2rem}
+.bot .en{color:var(--shu);line-height:1.5;margin-bottom:.6rem}
+.bot .features h4{margin:1.2rem 0 .2rem}
+/* 未來展望：編號時間軸 */
+.road{list-style:none;counter-reset:step}
+.road li{counter-increment:step;position:relative;padding:0 0 2.4rem 4.2rem}
+.road li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;width:2.8rem;height:2.8rem;display:grid;place-items:center;border:1px solid var(--shu);border-radius:50%;color:var(--shu)}
+.road li:not(:last-child)::after{content:"";position:absolute;left:1.4rem;top:3.3rem;bottom:.5rem;border-left:1px solid var(--line)}
+.road h4{font-size:1.15rem;letter-spacing:.08em;line-height:1.8}
+.road p:last-child{color:var(--muted);line-height:1.9}
+/* 底部：左邊返回、右邊了解更多 */
+.page-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-top:2rem}
+.page-nav .back{margin-top:0}
+.page-nav .back:last-child{margin-left:auto}
+@media (max-width:480px){.page-nav .back{letter-spacing:.05em;font-size:.9rem}}
+/* 結語：創作手記 */
+.bot .closing{border-left:3px solid var(--shu);padding-left:1.2rem;margin:3rem 0 4rem}
+.bot .closing p{color:var(--muted);line-height:2.6;letter-spacing:.05em}
+.bot .closing .label{display:flex;flex-wrap:wrap;gap:0 1.2rem;color:var(--shu);line-height:1.8}
+.bot .page-nav{border-top:1px solid var(--line);padding-top:2rem}
