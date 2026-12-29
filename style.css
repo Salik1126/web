@@ -168,7 +168,7 @@ ul.features{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap
 
 /* 創作與實驗：了解更多靠右 */
 .idea-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem}
-.idea .tag{margin:0;border-radius:999px}
+.idea .tag{border:1px solid var(--shu);color:var(--shu);border-radius:6px;padding:0 .8rem;font-size:.8rem;line-height:1.9;letter-spacing:.08em}
 .no{color:var(--muted);font-size:.85rem}
 .idea h3{font-size:1.6rem;letter-spacing:.2em}
 .idea .sub{font-size:.85rem;line-height:1.7;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
