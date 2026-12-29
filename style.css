@@ -221,3 +221,8 @@ ul.features{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap
 .stack dt{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.9rem;font-size:1.2rem;font-weight:700}
 .stack dt span{font-size:.9rem;font-weight:400;color:var(--shu);letter-spacing:.05em}
 .stack dd{color:var(--muted);line-height:1.9;margin-top:.3rem}
+
+ /*想法頁：第二行縮排*/
+.motto {width: fit-content;margin: 3rem auto;text-align: left;color: var(--shu);font-size: clamp(1rem, 4vw, 1.6rem);font-weight: 500;letter-spacing: 0.1em;line-height: 2;}
+.motto span {display: block;white-space: nowrap;}
+.motto span:nth-child(2) {margin-left: 2em;}
