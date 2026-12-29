@@ -141,17 +141,8 @@ html::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 30%,tran
 .credits{margin-top:2.5rem;font-size:.75rem;letter-spacing:.05em;line-height:2;overflow-wrap:anywhere}
 /* 局部換頁的內容容器 */
 #page:focus{outline:none}
-.detail h3{
-  margin-top:2.5rem;
-  margin-bottom:1rem;
-  color:var(--shu);
-  letter-spacing: 0.15rem;
-  font-size:1.25rem;
-}
-.profile_photo {
-    -webkit-user-drag: none;
-    user-select: none;
-}
+.detail h3{margin-top:2.5rem;margin-bottom:1rem;color:var(--shu);letter-spacing: 0.15rem;font-size:1.25rem;}
+.profile_photo {-webkit-user-drag: none;user-select: none;}
 
 /* 關鍵字圓框 */
 ul.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin-top:.6rem}
