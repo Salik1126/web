@@ -173,9 +173,9 @@ ul.features{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap
 .idea-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem}
 .idea .tag{border:1px solid var(--shu);color:var(--shu);border-radius:6px;padding:0 .8rem;font-size:.8rem;line-height:1.9;letter-spacing:.08em}
 .no{color:var(--muted);font-size:.85rem}
-.idea.sub{font-size:.85rem;line-height:1.7;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
+.idea .sub{font-size:.85rem;line-height:1.7;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
 .idea h3{font-size:1.6rem;letter-spacing:.2em}
-.idea .motto{color:var(--text);margin:1.2rem 0 .8rem;line-height:1.9}
+.idea .motto{font-size:1.2rem;color:var(--text);margin:1.2rem 0 .8rem;line-height:1.9}
 .idea .desc{font-size:.9rem;line-height:1.9}
 /* margin-top:auto 讓連結固定在卡片右下角 */
 .idea .more{align-self:flex-end;margin-top:auto;padding-top:1.4rem;text-decoration:underline;text-underline-offset:6px}
