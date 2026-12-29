@@ -166,12 +166,15 @@ ul.features{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap
 .features p{color:var(--muted);line-height:1.8}
 @media (max-width:480px){ul.features{grid-template-columns:1fr}}
 
+/* 作品介紹：Project Motivation */
+.detail .sub{color:var(--muted);font-size:.85rem;line-height:1.7;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
+
 /* 創作與實驗：了解更多靠右 */
 .idea-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem}
 .idea .tag{border:1px solid var(--shu);color:var(--shu);border-radius:6px;padding:0 .8rem;font-size:.8rem;line-height:1.9;letter-spacing:.08em}
 .no{color:var(--muted);font-size:.85rem}
+.idea.sub{font-size:.85rem;line-height:1.7;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
 .idea h3{font-size:1.6rem;letter-spacing:.2em}
-.idea .sub{font-size:.85rem;line-height:1.7;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
 .idea .motto{color:var(--text);margin:1.2rem 0 .8rem;line-height:1.9}
 .idea .desc{font-size:.9rem;line-height:1.9}
 /* margin-top:auto 讓連結固定在卡片右下角 */
@@ -211,3 +214,10 @@ ul.features{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap
 /* 創作與實驗：電腦兩張一排，手機一張一排 */
 #lab .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:700px){#lab .grid{grid-template-columns:1fr}}
+
+/* 作品頁：使用技術 */
+.stack-sub{color:var(--muted);padding-bottom:1rem;margin-bottom:1.6rem;border-bottom:1px solid var(--line)}
+.stack > div{margin-bottom:1.5rem}
+.stack dt{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.9rem;font-size:1.2rem;font-weight:700}
+.stack dt span{font-size:.9rem;font-weight:400;color:var(--shu);letter-spacing:.05em}
+.stack dd{color:var(--muted);line-height:1.9;margin-top:.3rem}
